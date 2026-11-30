@@ -2,6 +2,9 @@
 
 Live site: https://rudra-g-23.github.io/
 
+
+<details>
+
 ## Run locally
 
 The portfolio is a static website. From the repository root, start a local web server:
@@ -11,6 +14,13 @@ python3 -m http.server 8080
 ```
 
 Open http://localhost:8080 in your browser. The website's chatbot continues to use the deployed API by default.
+
+**OR**
+
+```bash
+python3 -m http.server 8091 --bind 0.0.0.0 --directory /home/rudra/test/Rudra-G-23.github.io
+```
+Keep that terminal running, then open: http://localhost:8091
 
 ## Run the chatbot API locally
 
@@ -39,3 +49,6 @@ Open http://127.0.0.1:8000/docs to test the API. The frontend is configured to c
 RAG Chatbot API: [Hugging Face Space](https://huggingface.co/spaces/Rudra-G-23/rudra-portfolio-rag-chatbot-api/tree/main) & [API Docs](https://rudra-g-23-rudra-portfolio-rag-chatbot-api.hf.space/docs)
 
 The FastAPI backend is hosted by Hugging Face Spaces. It uses Groq for text generation with the `openai/gpt-oss-20b` model; Hugging Face does not provide the LLM inference. Configure `GROQ_API_KEY` as a private Space secret. The browser calls only the public `/chat` endpoint, so no API token is included in the frontend.
+
+
+</details>
