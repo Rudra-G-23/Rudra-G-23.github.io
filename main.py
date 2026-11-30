@@ -1,42 +1,61 @@
 import json
-import numpy as np
-from fastapi import FastAPI
-from pydantic import BaseModel
-from sentence_transformers import SentenceTransformer
-from groq import Groq
+import logging
 import os
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
 import requests
 from dotenv import load_dotenv
-from fastapi import HTTPException
+from fastapi import FastAPI, HTTPException
+from groq import Groq
+from pydantic import BaseModel, Field
+from sentence_transformers import SentenceTransformer
 
 load_dotenv()
 
 app = FastAPI(title="Rudra Portfolio Chatbot API")
+logger = logging.getLogger(__name__)
 
-# Load embedding model
 model = None
 
+
 def get_model():
-    global model 
+    global model
     if model is None:
         model = SentenceTransformer("all-MiniLM-L6-v2")
     return model
 
+
 CHATBOT_DATA_URL = r"https://raw.githubusercontent.com/Rudra-G-23/Rudra-G-23.github.io/refs/heads/main/chatbot-data/data.json"
+CHATBOT_DATA_PATH = Path(__file__).parent / "chatbot-data" / "data.json"
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+DATA_REQUEST_TIMEOUT_SECONDS = 15
 
-response = requests.get(CHATBOT_DATA_URL)
 
-if response.status_code != 200:
-    raise Exception(f"Failed to load data.json: {response.status_code}")
+def load_chatbot_data():
+    if CHATBOT_DATA_PATH.exists():
+        with CHATBOT_DATA_PATH.open(encoding="utf-8") as data_file:
+            return json.load(data_file)
 
-DATA = response.json()
+    response = requests.get(CHATBOT_DATA_URL, timeout=DATA_REQUEST_TIMEOUT_SECONDS)
+    response.raise_for_status()
+    return response.json()
 
-# Groq client
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
+DATA = load_chatbot_data()
+
+
+@lru_cache(maxsize=1)
+def get_groq_client():
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY is not configured")
+    return Groq(api_key=api_key)
 
 
 class Query(BaseModel):
-    question: str
+    question: str = Field(min_length=1, max_length=500)
 
 
 def cosine_similarity(a, b):
@@ -52,8 +71,8 @@ def search(query, top_k=3):
             emb = np.array(item["embedding"])
             score = cosine_similarity(query_embedding, emb)
             scores.append((score, item))
-        except Exception as e:
-            print("Embedding error:", e)
+        except (KeyError, TypeError, ValueError) as error:
+            logger.warning("Skipping invalid knowledge base entry: %s", error)
             continue
 
     scores.sort(reverse=True)
@@ -61,9 +80,20 @@ def search(query, top_k=3):
     return [item["text"] for score, item in scores[:top_k]]
 
 
+@app.get("/health")
+def health():
+    return {
+        "status": "ok",
+        "model": GROQ_MODEL,
+        "knowledge_base_entries": len(DATA),
+        "groq_configured": bool(os.getenv("GROQ_API_KEY")),
+    }
+
+
 @app.post("/chat")
 def chat(query: Query):
     try:
+        groq_client = get_groq_client()
         context_chunks = search(query.question)
         context = "\n\n".join(context_chunks)
 
@@ -108,18 +138,19 @@ Tone:
     {query.question}
     """
 
-        response = client.chat.completions.create(
-            model="openai/gpt-oss-20b",
+        response = groq_client.chat.completions.create(
+            model=GROQ_MODEL,
             messages=[{"role": "user", "content": prompt}],
             max_completion_tokens=400,
             temperature=0.5,
-            reasoning_effort="low"
+            reasoning_effort="low",
         )
 
-        return {
-            "answer": response.choices[0].message.content
-        }
-    
-    except Exception as e:
-        print("ERROR:", str(e))
-        raise HTTPException(status_code=500, detail=str(e))
+        return {"answer": response.choices[0].message.content}
+
+    except Exception as error:
+        logger.exception("Chat request failed")
+        raise HTTPException(
+            status_code=503,
+            detail="The assistant service is temporarily unavailable.",
+        ) from error
