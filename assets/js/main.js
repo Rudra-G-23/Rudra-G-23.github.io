@@ -39,17 +39,95 @@ document.addEventListener("keydown", (event) => {
 document.querySelectorAll("[data-question]").forEach((button) => {
   button.addEventListener("click", () => {
     input.value = button.dataset.question;
+    document.querySelector(".sample-questions").open = false;
+    resizeInput();
     input.focus();
   });
 });
+function resizeInput() {
+  input.style.height = "auto";
+  input.style.height = `${Math.min(input.scrollHeight, 104)}px`;
+}
+input.addEventListener("input", resizeInput);
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
+});
 function addMessage(text, sender) {
-  const message = document.createElement("p");
+  const message = document.createElement("div");
   message.className = `message ${sender}`;
   message.textContent = text;
   messages.appendChild(message);
   messages.scrollTop = messages.scrollHeight;
   return message;
 }
+function appendInline(container, text) {
+  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  for (const token of tokens) {
+    const tag =
+      token.startsWith("**") && token.endsWith("**")
+        ? "strong"
+        : token.startsWith("`") && token.endsWith("`")
+          ? "code"
+          : null;
+    if (!tag) {
+      container.append(document.createTextNode(token));
+      continue;
+    }
+    const element = document.createElement(tag);
+    element.textContent = token.slice(
+      tag === "strong" ? 2 : 1,
+      tag === "strong" ? -2 : -1,
+    );
+    container.append(element);
+  }
+}
+
+function renderReply(container, text) {
+  container.replaceChildren();
+  let list = null;
+  let paragraph = null;
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) {
+      list = null;
+      paragraph = null;
+      continue;
+    }
+    const item = line.match(/^(?:([-*•])|\d+[.)])\s+(.+)$/);
+    if (item) {
+      const tag = item[1] ? "ul" : "ol";
+      if (!list || list.tagName.toLowerCase() !== tag) {
+        list = document.createElement(tag);
+        container.append(list);
+      }
+      const li = document.createElement("li");
+      appendInline(li, item[2]);
+      list.append(li);
+      paragraph = null;
+    } else {
+      list = null;
+      const heading = line.match(/^#{1,6}\s+(.+)$/);
+      if (heading) {
+        const title = document.createElement("p");
+        const strong = document.createElement("strong");
+        appendInline(strong, heading[1]);
+        title.append(strong);
+        container.append(title);
+        paragraph = null;
+      } else {
+        if (!paragraph) {
+          paragraph = document.createElement("p");
+          container.append(paragraph);
+        } else paragraph.append(document.createTextNode(" "));
+        appendInline(paragraph, line);
+      }
+    }
+  }
+}
+
 const CHATBOT_API_URL =
   "https://rudra-g-23-rudra-portfolio-rag-chatbot-api.hf.space/chat";
 let pending = false;
@@ -58,9 +136,11 @@ form.addEventListener("submit", async (event) => {
   const question = input.value.trim();
   if (!question || pending) return;
   pending = true;
+  document.querySelector(".sample-questions").open = false;
   const submit = form.querySelector("button");
   submit.disabled = true;
   input.value = "";
+  resizeInput();
   addMessage(question, "user");
   const reply = addMessage("Waiting for a response…", "bot");
   const controller = new AbortController();
@@ -80,7 +160,7 @@ form.addEventListener("submit", async (event) => {
         : data.response || data.answer || data.message || data.text;
     if (typeof answer !== "string" || !answer.trim())
       throw new Error("Invalid response");
-    reply.textContent = answer;
+    renderReply(reply, answer);
   } catch (error) {
     reply.textContent =
       error.name === "AbortError"
@@ -90,6 +170,6 @@ form.addEventListener("submit", async (event) => {
     clearTimeout(timeout);
     pending = false;
     submit.disabled = false;
-    messages.scrollTop = messages.scrollHeight;
+    messages.scrollTop = reply.offsetTop - 16;
   }
 });
