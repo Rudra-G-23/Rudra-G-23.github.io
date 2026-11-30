@@ -20,22 +20,45 @@ themeToggle.addEventListener("click", () => {
 document.getElementById("year").textContent = new Date().getFullYear();
 const panel = document.getElementById("chatbot-panel");
 const toggle = document.getElementById("chatbot-toggle");
+const mobileChat = window.matchMedia("(max-width: 600px)");
+let launcherTimer;
+function scheduleLauncherCollapse() {
+  clearTimeout(launcherTimer);
+  toggle.classList.remove("is-compact");
+  if (mobileChat.matches) {
+    launcherTimer = setTimeout(() => toggle.classList.add("is-compact"), 5000);
+  }
+}
+mobileChat.addEventListener("change", scheduleLauncherCollapse);
+scheduleLauncherCollapse();
 const input = document.getElementById("chat-input");
 const messages = document.getElementById("chat-messages");
 const form = document.getElementById("chat-form");
 function setChatOpen(open) {
   panel.hidden = !open;
   toggle.setAttribute("aria-expanded", String(open));
-  if (open) input.focus();
-  else toggle.focus();
+  if (open) {
+    document.querySelector(".sample-questions").open = true;
+    document.getElementById("questions-close").focus();
+  } else toggle.focus();
 }
 toggle.addEventListener("click", () => setChatOpen(panel.hidden));
 document
   .getElementById("chat-close")
   .addEventListener("click", () => setChatOpen(false));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !panel.hidden) setChatOpen(false);
+  if (event.key === "Escape" && !panel.hidden) {
+    if (document.querySelector(".sample-questions").open) closeQuestions();
+    else setChatOpen(false);
+  }
 });
+function closeQuestions() {
+  document.querySelector(".sample-questions").open = false;
+  document.querySelector(".sample-questions summary").focus();
+}
+document
+  .getElementById("questions-close")
+  .addEventListener("click", closeQuestions);
 document.querySelectorAll("[data-question]").forEach((button) => {
   button.addEventListener("click", () => {
     input.value = button.dataset.question;
