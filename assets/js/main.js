@@ -174,6 +174,16 @@ function addMessage(text, sender) {
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+function getApiErrorMessage(status) {
+    if (status === 429) {
+        return "The assistant is receiving too many requests. Please try again shortly.";
+    }
+    if (status >= 500) {
+        return "The assistant service is temporarily unavailable. Please try again in a moment.";
+    }
+    return "The assistant could not process that message. Please try again.";
+}
+
 // ── Chat Submit ───────────────────────────────
 async function handleChatSubmit(e) {
     e.preventDefault();
@@ -278,7 +288,18 @@ async function handleChatSubmit(e) {
             signal: controller.signal
         });
 
-        const data = await response.json();
+        let data;
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error("The assistant returned an invalid response.");
+        }
+
+        if (!response.ok) {
+            const requestError = new Error(getApiErrorMessage(response.status));
+            requestError.name = 'ChatApiError';
+            throw requestError;
+        }
 
         let botText = "No response";
         if (typeof data === 'string') {
@@ -298,16 +319,18 @@ async function handleChatSubmit(e) {
         if (infoPopup && infoPopup.parentNode) {
             infoPopup.remove();
         }
-        document.getElementById('typing-indicator').remove();
+        document.getElementById('typing-indicator')?.remove();
         addMessage(botText, 'bot');
     } catch (error) {
         if (infoPopup && infoPopup.parentNode) {
             infoPopup.remove();
         }
-        document.getElementById('typing-indicator').remove();
+        document.getElementById('typing-indicator')?.remove();
         const message = error.name === 'AbortError'
             ? "The assistant is taking longer than expected to respond. Please try again in a moment."
-            : "Sorry, I encountered an error connecting to the server.";
+            : error.name === 'ChatApiError'
+                ? error.message
+                : "Sorry, I encountered an error connecting to the server.";
         addMessage(message, 'bot');
     } finally {
         clearTimeout(timeoutId);

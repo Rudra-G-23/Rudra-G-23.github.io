@@ -1,5 +1,5 @@
 # Use the slim base image
-FROM python:3.10
+FROM python:3.11-slim
 
 # Set the folder inside the container where your code will live
 WORKDIR /code
@@ -10,8 +10,9 @@ COPY requirements.txt .
 # Install dependencies
 RUN pip install -r requirements.txt
 
-# Copy your main.py into the container
+# Copy the API and its knowledge base into the container
 COPY main.py .
+COPY chatbot-data/data.json ./chatbot-data/data.json
 
 # Run the app
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]
