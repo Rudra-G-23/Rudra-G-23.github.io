@@ -1,947 +1,472 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Rudra Prasad Bhuyan — AI &amp; Data Scientist specializing in machine learning, ETL pipelines, LLMs, and data-driven solutions. View projects, open-source work, and experience.">
-    <title>Rudra Prasad Bhuyan | Data Scientist Portfolio</title>
-
-    <!-- Favicon & App Icons -->
-    <link rel="icon" type="image/jpeg" href="assets/profile-pic.jpeg">
-    <link rel="apple-touch-icon" href="assets/profile-pic.jpeg">
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#ffffff">
-
-    <!-- Early theme init (before CSS/paint) to avoid a light->dark flash -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Rudra Prasad Bhuyan, AI/ML Engineer building practical LLM applications, machine learning systems, and data pipelines. Explore projects, experience, and resume."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Rudra Prasad Bhuyan | AI/ML Engineer</title>
+    <link rel="icon" href="assets/profile-pic.jpeg" />
+    <link rel="manifest" href="manifest.json" />
     <script>
-        (function () {
-            var stored = localStorage.getItem('theme');
-            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
-        })();
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+      } catch {}
     </script>
-
-    <!-- Preconnect to third-party origins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-
-    <!-- Marked.js for Markdown Parsing -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
-
-    <!-- Google Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-
-    <!-- Font Awesome (covers UI icons + brand icons: GitHub, LinkedIn, Kaggle) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Site styles -->
-    <link rel="stylesheet" href="assets/css/style.css">
-
-</head>
-
-<body>
-
-    <!-- ═══════════════════════════════════════════════
-         NAVIGATION
-    ════════════════════════════════════════════════ -->
-    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-zinc-100 z-50">
-        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-
-            <div class="text-xl font-bold tracking-tighter text-accent">RPB.</div>
-
-            <!-- Desktop Links -->
-            <div class="hidden md:flex items-center gap-8">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#experience" class="nav-link">Work Experience</a>
-                <a href="#opensource" class="nav-link">Open Source</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#contact" class="nav-link">Contact</a>
-                <button id="theme-toggle-desktop" onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle dark mode">
-                    <i class="fa-solid fa-moon"></i>
-                    <i class="fa-solid fa-sun"></i>
-                </button>
-            </div>
-
-            <div class="flex items-center gap-1 md:hidden">
-                <button id="theme-toggle-mobile" onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle dark mode">
-                    <i class="fa-solid fa-moon"></i>
-                    <i class="fa-solid fa-sun"></i>
-                </button>
-
-                <!-- Mobile Toggle -->
-                <button id="mobile-menu-btn" class="p-2 text-zinc-600 hover:text-accent transition-colors"
-                    aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="container navigation" aria-label="Main navigation">
+        <a class="wordmark" href="#main" aria-label="Rudra home"
+          >RPB<span>.</span></a
+        >
+        <div class="nav-links">
+          <a href="#projects">Work</a><a href="#about">About</a
+          ><a href="#contact">Contact</a
+          ><button
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Switch color theme"
+          >
+            <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13a9 9 0 0 1-9.9-9.9A9 9 0 1 0 20.9 13Z" /></svg>
+            <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>
+          </button>
         </div>
-    </nav>
-
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu-overlay"
-        class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[60] hidden opacity-0 transition-opacity duration-300">
-    </div>
-
-    <!-- Mobile Drawer -->
-    <div id="mobile-menu"
-        class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[70] hidden-drawer flex flex-col p-8 md:hidden">
-        <div class="flex justify-end mb-8">
-            <button id="mobile-menu-close" class="p-2 text-zinc-600 hover:text-accent" aria-label="Close menu">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
-        </div>
-
-        <div class="flex flex-col gap-6">
-
-            <a href="#about"
-                class="mobile-nav-link flex items-center gap-3 text-lg font-medium text-zinc-600 hover:text-accent">
-                <i class="fa-solid fa-user"></i> About
-            </a>
-
-            <a href="#skills"
-                class="mobile-nav-link flex items-center gap-3 text-lg font-medium text-zinc-600 hover:text-accent">
-                <i class="fa-solid fa-code"></i> Skills
-            </a>
-
-            <a href="#experience"
-                class="mobile-nav-link flex items-center gap-3 text-lg font-medium text-zinc-600 hover:text-accent">
-                <i class="fa-solid fa-briefcase"></i> Experience
-            </a>
-
-            <a href="#opensource"
-                class="mobile-nav-link flex items-center gap-3 text-lg font-medium text-zinc-600 hover:text-accent">
-                <i class="fa-solid fa-globe"></i> Open Source
-            </a>
-
-            <a href="#projects"
-                class="mobile-nav-link flex items-center gap-3 text-lg font-medium text-zinc-600 hover:text-accent">
-                <i class="fa-solid fa-diagram-project"></i> Projects
-            </a>
-
-            <a href="#contact"
-                class="mobile-nav-link flex items-center gap-3 text-lg font-medium text-zinc-600 hover:text-accent">
-                <i class="fa-solid fa-envelope"></i> Contact
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <!-- ═══════════════════════════════════════════════
-         HERO / ABOUT
-    ════════════════════════════════════════════════ -->
-    <header id="about" class="section-container pt-32 pb-16">
-
-        <div class="mb-8">
-            <img src="assets/profile-pic.jpeg" alt="Rudra Prasad Bhuyan"
-                class="w-24 h-24 rounded-full object-cover border border-zinc-200 mb-6 shadow-sm" />
-
-            <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 mb-4">Rudra Prasad Bhuyan</h1>
-
-            <p class="text-lg text-zinc-600 mb-8">
-                AI & Data Scientist who loves Finance & Business.
-            </p>
-
-            <div class="max-w-xl text-zinc-600 leading-relaxed mb-8 space-y-4">
-                <p>
-                    Machine Learning Engineer with hands-on experience in data analysis, machine learning, and
-                    end-to-end
-                    project execution.
-                </p>
-                <p>
-                    Focused on practical, system thinking solutions — not just models. I solve real problems using data.
-                </p>
-            </div>
-
-            <!-- Status pills -->
-            <div class="flex flex-wrap items-center gap-2 mb-6">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-100">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-                    Open to opportunities
-                </span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-50 text-zinc-500 text-xs font-medium border border-zinc-200">
-                    📍 India &nbsp;·&nbsp; Remote friendly
-                </span>
-            </div>
-
-            <div class="flex items-center flex-wrap gap-3">
-                <a href="resume/Rudra_Prasad_Bhuyan_AI_Engineer.pdf" target="_blank" class="social-pill" title="Resume" aria-label="Resume (opens in new tab)">
-                    <i class="fa-solid fa-file-lines text-xl"></i>
-                </a>
-
-                <a href="https://linkedin.com/in/rudra-prasad-bhuyan-44a388235/" target="_blank" class="social-pill"
-                    title="LinkedIn" aria-label="LinkedIn (opens in new tab)">
-                    <i class="fa-brands fa-linkedin text-xl"></i>
-                </a>
-
-                <a href="https://github.com/Rudra-G-23" target="_blank" class="social-pill" title="GitHub" aria-label="GitHub (opens in new tab)">
-                    <i class="fa-brands fa-github text-xl"></i>
-                </a>
-
-                <a href="mailto:rudraprasadbhuyan999@gmail.com" class="social-pill" title="Email" aria-label="Email">
-                    <i class="fa-solid fa-envelope text-xl"></i>
-                </a>
-
-                <span
-                    class="ml-2 px-3 py-1 bg-white text-zinc-600 text-xs font-mono rounded-full border border-zinc-200 shadow-sm">v2.0.0</span>
-            </div>
-        </div>
-
+      </nav>
     </header>
-
-
-
-    <!-- ═══════════════════════════════════════════════
-         SKILLS
-    ════════════════════════════════════════════════ -->
-    <section id="skills" class="section-container border-t border-zinc-100">
-        <span class="label">Skills &amp; Expertise</span>
-
-        <div class="space-y-5 mt-2">
-
-            <!-- Group: Languages & Dev Tools -->
-            <div class="skill-group">
-                <span class="skill-group-label">Languages &amp; Dev Tools</span>
-                <div class="flex flex-wrap gap-2">
-                    <span class="skill-pill"><i class="fa-solid fa-code"></i> Python, SQL</span>
-                    <span class="skill-pill"><i class="fa-brands fa-git-alt"></i> Git, GitHub</span>
-                    <span class="skill-pill"><i class="fa-solid fa-laptop-code"></i> Jupyter, VS Code</span>
-                    <span class="skill-pill"><i class="fa-solid fa-server"></i> FastAPI, Pydantic</span>
-                </div>
-            </div>
-
-            <!-- Group: Data Analysis & Visualization -->
-            <div class="skill-group">
-                <span class="skill-group-label">Data Analysis &amp; Visualization</span>
-                <div class="flex flex-wrap gap-2">
-                    <span class="skill-pill"><i class="fa-solid fa-chart-line"></i> Pandas, NumPy</span>
-                    <span class="skill-pill"><i class="fa-solid fa-chart-pie"></i> Plotly, Matplotlib, Seaborn</span>
-                    <span class="skill-pill"><i class="fa-solid fa-chalkboard-user"></i> Power BI, Looker Studio</span>
-                </div>
-            </div>
-
-            <!-- Group: Machine Learning & Statistics -->
-            <div class="skill-group">
-                <span class="skill-group-label">Machine Learning &amp; Statistics</span>
-                <div class="flex flex-wrap gap-2">
-                    <span class="skill-pill"><i class="fa-solid fa-brain"></i> Scikit-learn, XGBoost, CatBoost</span>
-                    <span class="skill-pill"><i class="fa-solid fa-network-wired"></i> PyTorch, TensorFlow, Keras</span>
-                    <span class="skill-pill"><i class="fa-solid fa-clock"></i> Time Series, PCA</span>
-                    <span class="skill-pill"><i class="fa-solid fa-dice-six"></i> Probability, Statistical Modeling</span>
-                    <span class="skill-pill"><i class="fa-solid fa-square-root-variable"></i> Hypothesis Testing, A/B Testing</span>
-                    <span class="skill-pill"><i class="fa-solid fa-sliders"></i> Hyperparameter Tuning</span>
-                </div>
-            </div>
-
-            <!-- Group: GenAI & LLMs -->
-            <div class="skill-group">
-                <span class="skill-group-label">GenAI &amp; LLMs</span>
-                <div class="flex flex-wrap gap-2">
-                    <span class="skill-pill"><i class="fa-solid fa-robot"></i> LLMs, Groq, Llama, Claude, HuggingFace</span>
-                    <span class="skill-pill"><i class="fa-solid fa-circle-nodes"></i> LangChain, LangGraph, LangSmith</span>
-                    <span class="skill-pill"><i class="fa-solid fa-gears"></i> MLflow, CI/CD</span>
-                </div>
-            </div>
-
-            <!-- Group: Data Engineering & Cloud -->
-            <div class="skill-group">
-                <span class="skill-group-label">Data Engineering &amp; Cloud</span>
-                <div class="flex flex-wrap gap-2">
-                    <span class="skill-pill"><i class="fa-solid fa-database"></i> PySpark, Polars</span>
-                    <span class="skill-pill"><i class="fa-solid fa-cloud"></i> AWS</span>
-                    <span class="skill-pill"><i class="fa-solid fa-layer-group"></i> PostgreSQL, Snowflake, BigQuery, Databricks</span>
-                </div>
-            </div>
-
-            <!-- Group: Soft Skills -->
-            <div class="skill-group">
-                <span class="skill-group-label">Soft Skills</span>
-                <div class="flex flex-wrap gap-2">
-                    <span class="skill-pill"><i class="fa-solid fa-people-group"></i> Storytelling, Stakeholder Communication</span>
-                    <span class="skill-pill"><i class="fa-solid fa-person-hiking"></i> Problem Solving, Analytical Thinking</span>
-                </div>
-            </div>
-
+    <main id="main" class="container">
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Rudra Prasad Bhuyan</p>
+          <h1 id="intro-title">
+            AI/ML Engineer<span>Turning data into<br />practical systems.</span>
+          </h1>
+          <p class="intro">
+            I build LLM applications, machine learning systems, and data
+            pipelines that solve real business problems.
+          </p>
+          <p class="availability">
+            <span class="status-dot"></span>Open to opportunities
+            <span class="separator">/</span> India · Remote friendly
+          </p>
+          <div class="actions">
+            <a href="#projects" class="button primary">View projects</a
+            ><a
+              href="resume/Rudra_Prasad_Bhuyan_AI_Engineer.pdf"
+              download
+              class="button secondary"
+              >Download resume</a
+            >
+          </div>
+          <div class="social-links">
+            <a
+              href="https://github.com/Rudra-G-23"
+              class=""
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            ><a
+              href="https://www.linkedin.com/in/rudraprasadbhuyan/"
+              class=""
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            ><a href="mailto:rudraprasadbhuyan999@gmail.com" class="">Email</a>
+          </div>
         </div>
-    </section>
-
-
-
-
-    <!-- ═══════════════════════════════════════════════
-         WORK EXPERIENCE
-    ════════════════════════════════════════════════ -->
-    <section id="experience" class="section-container border-t border-zinc-100">
-        <span class="label">Work Experience</span>
-
-        <div class="flex flex-col gap-6 mt-6 max-w-4xl mx-auto">
-
-            <!-- Algen.ai -->
-            <div class="exp-card border border-zinc-200 rounded-xl p-6 bg-white hover:border-[#2563eb] hover:shadow-[0_0_15px_rgba(37,99,235,0.1)] transition-all group cursor-pointer relative">
-                <div class="flex flex-col md:flex-row justify-between gap-6">
-                    <div class="md:w-1/3">
-                        <h3 class="text-lg font-bold text-zinc-900">Algen.ai</h3>
-                        <p class="text-sm font-medium text-zinc-700">AI/ML Engineer</p>
-                        <span class="block mt-1 text-zinc-500 text-sm">June 2026 – Oct 2026</span>
-                        </div>
-                    <div class="md:w-2/3 flex flex-col md:items-end justify-between">
-                        <p class="text-sm text-zinc-600 md:text-right font-medium">Built production LLM systems for interview intelligence and airline data analysis.</p>
-                        
-                        <div class="flex items-center gap-5 mt-4 justify-end">
-                            <button onclick="askBot('Tell me about your Work Experience at Algen.ai'); event.stopPropagation();"
-                                class="hover:scale-110 transition-all z-10 relative flex items-center justify-center p-1 hover:drop-shadow-[0_0_8px_rgba(38,100,235,0.8)]" title="Ask AI">
-                                <img src="assets/artificial-intelligence.png" alt="AI" class="w-5 h-5 object-contain brightness-0 contrast-125">
-                            </button>
-                            <div class="flex items-center gap-2 text-sm font-bold text-zinc-900 group-hover:text-black transition-colors">
-                                <span>Read more</span>
-                                <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="exp-details max-h-0 overflow-hidden group-hover:max-h-[800px] transition-all duration-700 ease-in-out">
-                    <div class="border-t mt-5 pt-4 space-y-3 text-sm text-zinc-600">
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Delivered an AI interview platform end-to-end for a confidential client, covering LLM question generation, real-time audio processing, and cost-optimized inference.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Designed <strong>12</strong> Star Schema databases to generate up to <strong>15</strong> relevant, non-repetitive interview questions per request.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Reduced resume-analysis cost to <strong>₹0.13</strong> per student, enabling analysis for approximately <strong>100</strong> students at about <strong>₹13</strong> total.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Built an airline Talk-to-Data application that uses RAG to retrieve relevant tables, columns, and relationships from internal documentation.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Implemented hybrid retrieval with semantic search and BM25 to ground a Text-to-SQL model in relevant business context.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Designed a three-model workflow for question understanding, fine-tuned Text-to-SQL generation, and SQL-to-natural-language responses.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Created a <strong>400-sample</strong> golden dataset to evaluate accuracy and reliability across the Talk-to-Data workflow.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Guided a <strong>4-person</strong> team on revenue-pipeline optimization for a <strong>60-110 GB</strong> aviation dataset.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SBC Labs -->
-            <div class="exp-card border border-zinc-200 rounded-xl p-6 bg-white hover:border-[#2563eb] hover:shadow-[0_0_15px_rgba(37,99,235,0.1)] transition-all group cursor-pointer relative">
-                <div class="flex flex-col md:flex-row justify-between gap-6">
-                    <div class="md:w-1/3">
-                        <h3 class="text-lg font-bold text-zinc-900">SBC Labs</h3>
-                        <p class="text-sm font-medium text-zinc-700">Jr. Data Scientist</p>
-                        <span class="block mt-1 text-zinc-500 text-sm">Nov 2025 – Feb 2026</span>
-                    </div>
-                    <div class="md:w-2/3 flex flex-col md:items-end justify-between">
-                        <p class="text-sm text-zinc-600 md:text-right font-medium">Built ETL pipelines and interactive dashboards for analyzing socioeconomic and healthcare datasets.</p>
-                        
-                        <div class="flex items-center gap-5 mt-4 justify-end">
-                            <button onclick="askBot('Tell me about your Work Experience at SBC Labs'); event.stopPropagation();"
-                                class="hover:scale-110 transition-all z-10 relative flex items-center justify-center p-1 hover:drop-shadow-[0_0_8px_rgba(38,100,235,0.8)]" title="Ask AI">
-                                <img src="assets/artificial-intelligence.png" alt="AI" class="w-5 h-5 object-contain brightness-0 contrast-125">
-                            </button>
-                            <div class="flex items-center gap-2 text-sm font-bold text-zinc-900 group-hover:text-black transition-colors">
-                                <span>Read more</span>
-                                <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="exp-details max-h-0 overflow-hidden group-hover:max-h-[800px] transition-all duration-700 ease-in-out">
-                    <div class="border-t mt-5 pt-4 space-y-3 text-sm text-zinc-600">
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Project I have working <a href="https://github.com/Rudra-G-23/rural-financial-inclusion-govt-scheme-recommendation" target="_blank" class="text-zinc-900 underline font-medium relative z-10">Fin4Rural (Indian Level)</a> | <a href="https://github.com/Rudra-G-23/bihar-viz-dashboard" target="_blank" class="text-zinc-900 underline font-medium relative z-10">Bihar Dashboard (State Level)</a>.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Developed Python and SQL ETL pipelines for <strong>15</strong> multi-level HCES datasets with <strong>400+</strong> features to streamline large-scale batch processing.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Analyzed <strong>500+</strong> socioeconomic and healthcare variables to identify trends in finance, healthcare, consumption, and savings behavior.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Automated data validation and duplicate-handling workflows using SQL procedures, reducing data inconsistencies by <strong>20%</strong>.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Built reusable data preprocessing scripts in Python, reducing manual model-preparation effort and saving ~<strong>1</strong> hour daily.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Designed scalable system architecture, PRD documentation, and <strong>30+</strong> analytical reports to standardize workflows and business planning.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Built interactive KPI dashboards across <strong>50+</strong> parameters and collaborated with stakeholders to deliver actionable insights and summaries.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tata Power -->
-            <div class="exp-card border border-zinc-200 rounded-xl p-6 bg-white hover:border-[#2563eb] hover:shadow-[0_0_15px_rgba(37,99,235,0.1)] transition-all group cursor-pointer relative">
-                <div class="flex flex-col md:flex-row justify-between gap-6">
-                    <div class="md:w-1/3">
-                        <h3 class="text-lg font-bold text-zinc-900">Tata Power WODL</h3>
-                        <p class="text-sm font-medium text-zinc-700">Quality Analyst</p>
-                        <span class="block mt-1 text-zinc-500 text-sm">June 2025 – July 2025</span>
-                    </div>
-                    <div class="md:w-2/3 flex flex-col md:items-end justify-between">
-                        <p class="text-sm text-zinc-600 md:text-right font-medium">Monitored smart meter data workflows and collaborated with field operations teams.</p>
-                        
-                        <div class="flex items-center gap-5 mt-4 justify-end">
-                            <button onclick="askBot('Tell me about your Work Experience at Tata Power'); event.stopPropagation();"
-                                class="hover:scale-110 transition-all z-10 relative flex items-center justify-center p-1 hover:drop-shadow-[0_0_8px_rgba(38,100,235,0.8)]" title="Ask AI">
-                                <img src="assets/artificial-intelligence.png" alt="AI" class="w-5 h-5 object-contain brightness-0 contrast-125">
-                            </button>
-                            <div class="flex items-center gap-2 text-sm font-bold text-zinc-900 group-hover:text-black transition-colors">
-                                <span>Read more</span>
-                                <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="exp-details max-h-0 overflow-hidden group-hover:max-h-[800px] transition-all duration-700 ease-in-out">
-                    <div class="border-t mt-5 pt-4 space-y-3 text-sm text-zinc-600 text-left">
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Observed and analyzed smart meter data workflows for <strong>60,000+</strong> consumers, centralized database operations and issue-tracking processes.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Assisted in field-to-database survey operations with a <strong>20</strong>-member team, supporting digital meter updates, and complaint-handling workflows.</p>
-                        </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 mt-1.5 bg-[#2664eb] rounded-full flex-shrink-0"></span>
-                            <p>Gained exposure to image-processing and grid monitoring systems used to identify human errors, detect irregularities operational planning.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+        <img
+          class="portrait"
+          src="assets/profile-pic.jpeg"
+          width="224"
+          height="264"
+          alt="Rudra Prasad Bhuyan"
+        />
+      </section>
+      <div class="proof-strip" aria-label="Experience highlights">
+        <div>
+          <strong>Production LLM systems</strong
+          ><span>Interview intelligence &amp; airline analytics</span>
         </div>
-    </section>
-
-
-    <!-- ═══════════════════════════════════════════════
-         OPEN SOURCE
-    ════════════════════════════════════════════════ -->
-    <section id="opensource" class="section-container border-t border-zinc-100">
-        <span class="label">Open Source</span>
-        <div class="grid md:grid-cols-2 gap-6">
-
-            <div class="bucket h-full flex flex-col">
-                <h3 class="text-xl font-bold mb-2">Open Source Contributions</h3>
-                <p class="text-zinc-600 mb-4 flex-grow">Creator of TrajWeave, a local-first learning loop for coding-agent work, and an active contributor to open-source AI and observability projects.</p>
-                <div class="flex items-center gap-4 mb-6">
-                    <img src="assets/open-sources/langchain-logo.png" alt="Langchain" class="h-8 object-contain" loading="lazy" width="32" height="32">
-                    <img src="assets/open-sources/traccia-logo.png" alt="Traccia" class="h-8 object-contain" loading="lazy" width="32" height="32">
-                    <span class="text-zinc-500 font-bold text-xl">+</span>
-                    <span class="text-zinc-600 font-medium">many more</span>
-                </div>
-                <div class="flex flex-wrap gap-4 items-center mt-auto">
-                    <a href="https://github.com/Rudra-G-23/open-source-contributions" target="_blank"
-                        class="text-sm font-semibold text-accent hover:underline flex items-center gap-1">
-                        <i class="fa-brands fa-github text-xs"></i> GitHub
-                    </a>
-                    <a href="https://pypi.org/project/trajweave/" target="_blank"
-                        class="text-sm font-semibold text-accent hover:underline flex items-center gap-1">
-                        <i class="fa-solid fa-cube text-xs"></i> TrajWeave on PyPI
-                    </a>
-                    <button onclick="askBot('Tell me about the open source contributions')"
-                        class="ml-auto hover:scale-110 transition-transform" title="Ask AI">
-                        <img src="assets/artificial-intelligence.png" alt="AI" class="w-5 h-5 object-contain">
-                    </button>
-                </div>
-            </div>
-
-            
-            <div class="bucket h-full flex flex-col">
-                <h3 class="text-xl font-bold mb-2">show-file-tree</h3>
-                <p class="text-zinc-600 mb-6 flex-grow">A small, fast CLI tool to display styled file/folder trees with rich
-                    options, colors, icons, and metadata.</p>
-                <div class="flex flex-wrap gap-4 items-center mt-auto">
-                    <a href="https://pypi.org/user/Rudra_Prasad_Bhuyan/" target="_blank"
-                        class="text-sm font-semibold text-accent hover:underline flex items-center gap-1">
-                        <i class="fa-solid fa-cube text-xs"></i> PyPI
-                    </a>
-                    <a href="https://github.com/Rudra-G-23/show-file-tree" target="_blank"
-                        class="text-sm font-semibold text-accent hover:underline flex items-center gap-1">
-                        <i class="fa-brands fa-github text-xs"></i> GitHub
-                    </a>
-                    <button onclick="askBot('Tell me about the show-file-tree open source project')"
-                        class="ml-auto hover:scale-110 transition-transform" title="Ask AI">
-                        <img src="assets/artificial-intelligence.png" alt="AI" class="w-5 h-5 object-contain">
-                    </button>
-                </div>
-            </div>
-
-            <div class="bucket h-full flex flex-col">
-                <h3 class="text-xl font-bold mb-2">find-my-joint</h3>
-                <p class="text-zinc-600 mb-6 flex-grow">A utility to find potential join keys (matching columns) across multiple
-                    pandas DataFrames.</p>
-                <div class="flex flex-wrap gap-4 items-center mt-auto">
-                    <a href="https://pypi.org/user/Rudra_Prasad_Bhuyan/" target="_blank"
-                        class="text-sm font-semibold text-accent hover:underline flex items-center gap-1">
-                        <i class="fa-solid fa-cube text-xs"></i> PyPI
-                    </a>
-                    <a href="https://github.com/Rudra-G-23/Find-My-Joint" target="_blank"
-                        class="text-sm font-semibold text-accent hover:underline flex items-center gap-1">
-                        <i class="fa-brands fa-github text-xs"></i> GitHub
-                    </a>
-                    <button onclick="askBot('Tell me about the find-my-joint open source project')"
-                        class="ml-auto hover:scale-110 transition-transform" title="Ask AI">
-                        <img src="assets/artificial-intelligence.png" alt="AI" class="w-5 h-5 object-contain">
-                    </button>
-                </div>
-            </div>
-
+        <div>
+          <strong>15 datasets · 400+ features</strong
+          ><span>Python &amp; SQL pipelines at SBC Labs</span>
         </div>
-    </section>
-
-
-    <!-- ═══════════════════════════════════════════════
-         FEATURED PROJECTS
-    ════════════════════════════════════════════════ -->
-    <section id="projects" class="section-container border-t border-zinc-100">
-        <span class="label">Featured Projects</span>
-        <div class="grid md:grid-cols-2 gap-6">
-
-            <!-- ── Card 1: Vehicle Insurance ── -->
-            <div class="project-card border border-zinc-200 rounded-xl p-5 bg-white">
-                <h3 class="text-base font-bold text-zinc-900">Vehicle Insurance Risk Prediction</h3>
-                <p class="text-sm text-zinc-500 mt-1 leading-snug">End-to-end MLOps pipeline predicting vehicle insurance risk in real time.</p>
-                <p class="text-xs text-zinc-400 mt-2 font-mono">Python • Flask • AWS • Docker</p>
-
-                <div class="project-img-wrap">
-                    <img src="assets/project/vehicle-insurance-project.png" alt="Vehicle Insurance" class="h-40 w-full object-cover" loading="lazy" width="800" height="320">
-                </div>
-
-                <div class="project-actions">
-                    <a href="https://github.com/Rudra-G-23/vehicle-insurance-risk-prediction-mlops/" target="_blank" class="project-view-link">
-                        View <span>→</span>
-                    </a>
-                    <div class="flex items-center gap-2">
-                        <button onclick="toggleInfo(this)" class="project-info-btn" title="More info" aria-label="Show project details">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </button>
-                        <button onclick="askBot('Tell me about the Vehicle Insurance Risk Prediction project')" class="project-ai-btn" title="Ask AI" aria-label="Ask AI about this project">
-                            <img src="assets/artificial-intelligence.png" alt="AI" class="w-4 h-4 object-contain">
-                        </button>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <ul>
-                        <li>Built end-to-end MLOps pipeline with CI/CD via GitHub Actions & Docker</li>
-                        <li>Integrated MongoDB for data ingestion and AWS S3 for model storage</li>
-                        <li>Flask web app provides real-time insurance risk predictions</li>
-                        <li>Automated model training, evaluation, and deployment workflows</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- ── Card 2: SQL Data Warehouse ── -->
-            <div class="project-card border border-zinc-200 rounded-xl p-5 bg-white">
-                <h3 class="text-base font-bold text-zinc-900">SQL Modern Data Warehouse</h3>
-                <p class="text-sm text-zinc-500 mt-1 leading-snug">Medallion architecture ETL pipeline unifying ERP & CRM data for analytics.</p>
-                <p class="text-xs text-zinc-400 mt-2 font-mono">PostgreSQL • SQL • ETL • Star Schema • Power BI</p>
-
-                <div class="project-img-wrap">
-                    <img src="assets/project/data-warehouse-project.png" alt="Data Warehouse" class="h-40 w-full object-cover" loading="lazy" width="800" height="320">
-                </div>
-
-                <div class="project-actions">
-                    <a href="https://github.com/Rudra-G-23/SQL-Data-Warehouse-Project" target="_blank" class="project-view-link">
-                        View <span>→</span>
-                    </a>
-                    <div class="flex items-center gap-2">
-                        <button onclick="toggleInfo(this)" class="project-info-btn" title="More info" aria-label="Show project details">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </button>
-                        <button onclick="askBot('Tell me about the SQL Modern Data Warehouse project')" class="project-ai-btn" title="Ask AI" aria-label="Ask AI about this project">
-                            <img src="assets/artificial-intelligence.png" alt="AI" class="w-4 h-4 object-contain">
-                        </button>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <ul>
-                        <li>Built Medallion architecture (Bronze → Silver → Gold) for data transformation</li>
-                        <li>Developed ETL pipelines integrating ERP & CRM systems into PostgreSQL</li>
-                        <li>Designed Star Schema for optimized analytical queries</li>
-                        <li>Created Power BI reports for sales performance and customer insights</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- ── Card 3: Yelp Big Data ── -->
-            <div class="project-card border border-zinc-200 rounded-xl p-5 bg-white">
-                <h3 class="text-base font-bold text-zinc-900">Yelp Big Data Analysis</h3>
-                <p class="text-sm text-zinc-500 mt-1 leading-snug">High-performance Polars pipeline processing millions of Yelp records without memory issues.</p>
-                <p class="text-xs text-zinc-400 mt-2 font-mono">Python • Polars • JSON • Parquet</p>
-
-                <div class="project-img-wrap">
-                    <img src="assets/project/yelp-data-analysis-project.png" alt="Yelp Big Data" class="h-40 w-full object-cover" loading="lazy" width="800" height="320">
-                </div>
-
-                <div class="project-actions">
-                    <a href="https://github.com/Rudra-G-23/yelp-bigdata-capstone" target="_blank" class="project-view-link">
-                        View <span>→</span>
-                    </a>
-                    <div class="flex items-center gap-2">
-                        <button onclick="toggleInfo(this)" class="project-info-btn" title="More info" aria-label="Show project details">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </button>
-                        <button onclick="askBot('Tell me about the Yelp Big Data Analysis project')" class="project-ai-btn" title="Ask AI" aria-label="Ask AI about this project">
-                            <img src="assets/artificial-intelligence.png" alt="AI" class="w-4 h-4 object-contain">
-                        </button>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <ul>
-                        <li>Built high-performance pipeline using Polars — 5–10× faster than Pandas</li>
-                        <li>Converted raw JSON to Parquet format for optimized columnar storage</li>
-                        <li>Performed large-scale analysis on business reviews, check-ins & tips</li>
-                        <li>Identified top business categories and sentiment patterns across cities</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- ── Card 4: Breast Cancer ── -->
-            <div class="project-card border border-zinc-200 rounded-xl p-5 bg-white">
-                <h3 class="text-base font-bold text-zinc-900">Breast Cancer Prediction App</h3>
-                <p class="text-sm text-zinc-500 mt-1 leading-snug">Real-time tumor classification app built with Logistic Regression and Streamlit.</p>
-                <p class="text-xs text-zinc-400 mt-2 font-mono">Python • Scikit-learn • Streamlit</p>
-
-                <div class="project-img-wrap">
-                    <img src="assets/project/cancer-project.png" alt="Breast Cancer App" class="h-40 w-full object-cover" loading="lazy" width="800" height="320">
-                </div>
-
-                <div class="project-actions">
-                    <a href="https://github.com/Rudra-G-23/breast-cancer-prediction-app/" target="_blank" class="project-view-link">
-                        View <span>→</span>
-                    </a>
-                    <div class="flex items-center gap-2">
-                        <button onclick="toggleInfo(this)" class="project-info-btn" title="More info" aria-label="Show project details">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </button>
-                        <button onclick="askBot('Tell me about the Breast Cancer Prediction App project')" class="project-ai-btn" title="Ask AI" aria-label="Ask AI about this project">
-                            <img src="assets/artificial-intelligence.png" alt="AI" class="w-4 h-4 object-contain">
-                        </button>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <ul>
-                        <li>Built Logistic Regression model achieving high accuracy on diagnostic features</li>
-                        <li>Interactive Streamlit web app with real-time probability output</li>
-                        <li>Features include radar chart visualization for feature comparison</li>
-                        <li>Trained on the Wisconsin Breast Cancer Dataset (569 samples)</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- ── Card 5: Transportation Dashboard ── -->
-            <div class="project-card border border-zinc-200 rounded-xl p-5 bg-white">
-                <h3 class="text-base font-bold text-zinc-900">Transportation & Logistic Dashboard</h3>
-                <p class="text-sm text-zinc-500 mt-1 leading-snug">Power BI dashboard analyzing logistics efficiency, delays, and supplier performance.</p>
-                <p class="text-xs text-zinc-400 mt-2 font-mono">Power BI • KPI Development</p>
-
-                <div class="project-img-wrap">
-                    <img src="assets/project/transport-project.png" alt="Transport Dashboard" class="h-40 w-full object-cover" loading="lazy" width="800" height="320">
-                </div>
-
-                <div class="project-actions">
-                    <a href="https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/challenges/submission/81e1ac66467d6f463c194685d5246b41" target="_blank" class="project-view-link">
-                        View <span>→</span>
-                    </a>
-                    <div class="flex items-center gap-2">
-                        <button onclick="toggleInfo(this)" class="project-info-btn" title="More info" aria-label="Show project details">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </button>
-                        <button onclick="askBot('Tell me about the Transportation & Logistic Dashboard project')" class="project-ai-btn" title="Ask AI" aria-label="Ask AI about this project">
-                            <img src="assets/artificial-intelligence.png" alt="AI" class="w-4 h-4 object-contain">
-                        </button>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <ul>
-                        <li>Designed KPI dashboard tracking on-time delivery, delays & costs</li>
-                        <li>Analyzed supplier vs customer performance across 3 shipping modes</li>
-                        <li>Identified top delay contributors and operational inefficiencies</li>
-                        <li>Submitted for ZoomCharts Power BI challenge — recognized as top entry</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- ── Card 6: Smart Transaction Ledger ── -->
-            <div class="project-card border border-zinc-200 rounded-xl p-5 bg-white">
-                <h3 class="text-base font-bold text-zinc-900">Smart Transaction Ledger</h3>
-                <p class="text-sm text-zinc-500 mt-1 leading-snug">AI-powered financial transaction cleaner with fraud detection and real-time SQL queries.</p>
-                <p class="text-xs text-zinc-400 mt-2 font-mono">Python • FastAPI • AI • SQL</p>
-
-                <div class="project-img-wrap">
-                    <img src="assets/project/smart-ledger-analytics-dashboard-project.png" alt="Smart Ledger" class="h-40 w-full object-cover" loading="lazy" width="800" height="320">
-                </div>
-
-                <div class="project-actions">
-                    <a href="https://github.com/Rudra-G-23/smart-transaction-ledger" target="_blank" class="project-view-link">
-                        View <span>→</span>
-                    </a>
-                    <div class="flex items-center gap-2">
-                        <button onclick="toggleInfo(this)" class="project-info-btn" title="More info" aria-label="Show project details">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </button>
-                        <button onclick="askBot('Tell me about the Smart Transaction Ledger project')" class="project-ai-btn" title="Ask AI" aria-label="Ask AI about this project">
-                            <img src="assets/artificial-intelligence.png" alt="AI" class="w-4 h-4 object-contain">
-                        </button>
-                    </div>
-                </div>
-                <div class="project-details">
-                    <ul>
-                        <li>Automated data cleaning with validation rules and duplicate detection</li>
-                        <li>Fraud detection & real-time monitoring with alert system</li>
-                        <li>AI chatbot assistant for natural language SQL queries</li>
-                        <li>Interactive analytics dashboard with FastAPI backend</li>
-                    </ul>
-                </div>
-            </div>
-
+        <div>
+          <strong>Open-source creator</strong
+          ><span>Python tools &amp; coding-agent workflows</span>
         </div>
-
-        <div class="mt-12 text-center">
-            <a href="https://github.com/Rudra-G-23/Data-Science-Projects-Portflio" target="_blank"
-                class="inline-flex items-center gap-2 bg-zinc-900 text-white px-8 py-3 rounded-md hover:bg-blue-600 transition-all font-bold shadow-lg hover:shadow-blue-500/20">
-                <i class="fa-brands fa-github"></i> More Projects
-            </a>
+      </div>
+      <section id="projects" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>From data to delivery.</h2>
+          </div>
+          <p>
+            Machine learning, data engineering,<br />and practical analytics.
+          </p>
         </div>
-    </section>
-
-
-    <!-- ═══════════════════════════════════════════════
-         CONTACT / FOOTER
-    ════════════════════════════════════════════════ -->
-    <footer id="contact" class="section-container border-t border-zinc-100 pb-24">
-        <span class="label">Get in Touch</span>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-            <a href="mailto:rudraprasadbhuyan999@gmail.com"
-                class="flex items-center gap-3 text-zinc-600 hover:text-blue-600 transition-all group">
-                <div class="p-3 rounded-md bg-zinc-50 group-hover:bg-blue-50 transition-colors">
-                    <i class="fa-solid fa-envelope text-xl w-6 text-center"></i>
-                </div>
-                <span class="font-medium">rudraprasadbhuyan999@gmail.com</span>
-            </a>
-
-            <a href="https://linkedin.com/in/rudra-prasad-bhuyan-44a388235/" target="_blank"
-                class="flex items-center gap-3 text-zinc-600 hover:text-blue-600 transition-all group">
-                <div class="p-3 rounded-md bg-zinc-50 group-hover:bg-blue-50 transition-colors">
-                    <i class="fa-brands fa-linkedin text-xl w-6 text-center"></i>
-                </div>
-                <span class="font-medium">linkedin.com/in/rudraprasadbhuyan</span>
-            </a>
-
-            <a href="https://github.com/Rudra-G-23" target="_blank"
-                class="flex items-center gap-3 text-zinc-600 hover:text-blue-600 transition-all group">
-                <div class="p-3 rounded-md bg-zinc-50 group-hover:bg-blue-50 transition-colors">
-                    <i class="fa-brands fa-github text-xl w-6 text-center"></i>
-                </div>
-                <span class="font-medium">github.com/Rudra-G-23</span>
-            </a>
-
-            <a href="tel:+916370874791"
-                class="flex items-center gap-3 text-zinc-600 hover:text-blue-600 transition-all group">
-                <div class="p-3 rounded-md bg-zinc-50 group-hover:bg-blue-50 transition-colors">
-                    <i class="fa-solid fa-phone text-xl w-6 text-center"></i>
-                </div>
-                <span class="font-medium">+91-6370874791</span>
-            </a>
-
-            <a href="https://kaggle.com/rudraprasadbhuyan" target="_blank"
-                class="flex items-center gap-3 text-zinc-600 hover:text-blue-600 transition-all group">
-                <div class="p-3 rounded-md bg-zinc-50 group-hover:bg-blue-50 transition-colors">
-                    <i class="fa-brands fa-kaggle text-xl w-6 text-center"></i>
-                </div>
-                <span class="font-medium">kaggle.com/rudraprasadbhuyan</span>
-            </a>
-
-            <a href="https://huggingface.co/Rudra-G-23" target="_blank"
-                class="flex items-center gap-3 text-zinc-600 hover:text-blue-600 transition-all group">
-                <div class="p-3 rounded-md bg-zinc-50 group-hover:bg-blue-50 transition-colors">
-                    <i class="fa-solid fa-robot text-xl w-6 text-center"></i>
-                </div>
-                <span class="font-medium">huggingface.co/Rudra-G-23</span>
-            </a>
-
-            <a href="https://medium.com/@rudraprasadbhuyan999" target="_blank"
-                class="flex items-center gap-3 text-zinc-600 hover:text-blue-600 transition-all group">
-                <div class="p-3 rounded-md bg-zinc-50 group-hover:bg-blue-50 transition-colors">
-                    <i class="fa-brands fa-medium text-xl w-6 text-center"></i>
-                </div>
-                <span class="font-medium">medium.com/@rudraprasadbhuyan999</span>
-            </a>
-
-            <a href="https://www.youtube.com/@Rudra_love_with_data/" target="_blank"
-                class="flex items-center gap-3 text-zinc-600 hover:text-blue-600 transition-all group">
-                <div class="p-3 rounded-md bg-zinc-50 group-hover:bg-blue-50 transition-colors">
-                    <i class="fa-brands fa-youtube text-xl w-6 text-center"></i>
-                </div>
-                <span class="font-medium">Rudra Love with Data</span>
-            </a>
-
+        <div class="projects">
+          <article class="project">
+            <div class="project-image">
+              <img
+                src="assets/project/vehicle-insurance-project.png"
+                alt="Vehicle Insurance Risk Prediction project preview"
+                loading="lazy"
+                width="800"
+                height="450"
+              />
+            </div>
+            <div class="project-body">
+              <p class="eyebrow">Machine learning</p>
+              <h3>Vehicle Insurance Risk Prediction</h3>
+              <p>
+                Built an end-to-end pipeline for real-time insurance risk
+                predictions.
+              </p>
+              <p class="project-result">
+                Automated training, evaluation, and deployment with GitHub
+                Actions and Docker.
+              </p>
+              <p class="stack">Python · Flask · AWS · Docker</p>
+              <a
+                href="https://github.com/Rudra-G-23/vehicle-insurance-risk-prediction-mlops/"
+                class="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View code</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-image">
+              <img
+                src="assets/project/data-warehouse-project.png"
+                alt="SQL Modern Data Warehouse project preview"
+                loading="lazy"
+                width="800"
+                height="450"
+              />
+            </div>
+            <div class="project-body">
+              <p class="eyebrow">Data engineering</p>
+              <h3>SQL Modern Data Warehouse</h3>
+              <p>
+                Unified ERP and CRM data into an analytics-ready PostgreSQL
+                warehouse.
+              </p>
+              <p class="project-result">
+                Built layered ETL transformations and a star schema for sales
+                and customer reporting.
+              </p>
+              <p class="stack">PostgreSQL · SQL · ETL · Power BI</p>
+              <a
+                href="https://github.com/Rudra-G-23/SQL-Data-Warehouse-Project"
+                class="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View code</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-image">
+              <img
+                src="assets/project/yelp-data-analysis-project.png"
+                alt="Yelp Big Data Analysis project preview"
+                loading="lazy"
+                width="800"
+                height="450"
+              />
+            </div>
+            <div class="project-body">
+              <p class="eyebrow">Data processing</p>
+              <h3>Yelp Big Data Analysis</h3>
+              <p>
+                Built a Polars pipeline to analyze millions of Yelp records.
+              </p>
+              <p class="project-result">
+                Used a memory-efficient processing workflow for large JSON
+                datasets.
+              </p>
+              <p class="stack">Python · Polars · JSON · Parquet</p>
+              <a
+                href="https://github.com/Rudra-G-23/yelp-bigdata-capstone"
+                class="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View code</a
+              >
+            </div>
+          </article>
         </div>
-
-        <p class="mt-16 text-zinc-400 text-xs font-mono flex flex-wrap items-center gap-x-2">
-            <span>&copy; <span id="year"></span> Rudra Prasad Bhuyan.</span>
-            <span class="text-zinc-300">|</span>
-            <span>Update Date: 17-10-2026</span>
+        <div class="more-work">
+          <span>More to explore</span
+          ><a
+            href="https://github.com/Rudra-G-23/breast-cancer-prediction-app/"
+            class=""
+            target="_blank"
+            rel="noopener noreferrer"
+            >Breast Cancer Prediction App</a
+          ><a
+            href="https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/challenges/submission/81e1ac66467d6f463c194685d5246b41"
+            class=""
+            target="_blank"
+            rel="noopener noreferrer"
+            >Transportation & Logistic Dashboard</a
+          ><a
+            href="https://github.com/Rudra-G-23/smart-transaction-ledger"
+            class=""
+            target="_blank"
+            rel="noopener noreferrer"
+            >Smart Transaction Ledger</a
+          >
+        </div>
+      </section>
+      <section id="experience" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Experience</p>
+            <h2>Built in real teams.</h2>
+          </div>
+        </div>
+        <article class="experience">
+          <div>
+            <h3>Algen.ai</h3>
+            <p class="role">AI/ML Engineer</p>
+            <p class="date">June 2026 - Oct 2026</p>
+          </div>
+          <ul>
+            <li>
+              Delivered an AI interview platform with LLM question generation,
+              real-time audio processing, and inference costing ₹0.13 per resume
+              analysis.
+            </li>
+            <li>
+              Built an airline Talk-to-Data application with hybrid retrieval
+              and Text-to-SQL; created a 400-sample evaluation dataset.
+            </li>
+            <li>
+              Guided a four-person team on revenue-pipeline optimization for a
+              60-110 GB aviation dataset.
+            </li>
+          </ul>
+        </article>
+        <article class="experience">
+          <div>
+            <h3>SBC Labs</h3>
+            <p class="role">Jr. Data Scientist</p>
+            <p class="date">Nov 2025 - Feb 2026</p>
+          </div>
+          <ul>
+            <li>
+              Built Python and SQL ETL pipelines for 15 HCES datasets with 400+
+              features.
+            </li>
+            <li>
+              Automated validation and duplicate handling, reducing data
+              inconsistencies by 20%.
+            </li>
+            <li>
+              Built KPI dashboards across 50+ parameters and reusable
+              preprocessing scripts that saved approximately one hour daily.
+            </li>
+          </ul>
+        </article>
+        <article class="experience">
+          <div>
+            <h3>Tata Power WODL</h3>
+            <p class="role">Quality Analyst</p>
+            <p class="date">June 2025 - July 2025</p>
+          </div>
+          <ul>
+            <li>
+              Analyzed smart meter data workflows serving 60,000+ consumers.
+            </li>
+            <li>
+              Supported survey operations and digital meter updates with a
+              20-member field team.
+            </li>
+          </ul>
+        </article>
+      </section>
+      <section id="about" class="section">
+        <div class="about-grid">
+          <div>
+            <p class="eyebrow">About</p>
+            <h2>Practical engineering.<br />Business context.</h2>
+          </div>
+          <div>
+            <p>
+              I’m Rudra, an AI/ML Engineer with experience across machine
+              learning, LLM applications, and data analysis. I’m especially
+              interested in finance and business problems.
+            </p>
+            <p>
+              I work across the full process: preparing data, building systems,
+              evaluating results, and making the output useful to the people who
+              rely on it.
+            </p>
+          </div>
+        </div>
+        <div id="skills" class="skills">
+          <div>
+            <h3>Machine learning &amp; AI</h3>
+            <p>
+              Scikit-learn, statistical modeling, LLMs, RAG, LangChain,
+              LangGraph, MLflow
+            </p>
+          </div>
+          <div>
+            <h3>Data engineering</h3>
+            <p>
+              Python, SQL, Polars, PySpark, PostgreSQL, Snowflake, ETL, Power BI
+            </p>
+          </div>
+          <div>
+            <h3>Engineering tools</h3>
+            <p>FastAPI, Pydantic, Git, Docker, GitHub Actions, AWS</p>
+          </div>
+        </div>
+      </section>
+      <section id="opensource" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Open source</p>
+            <h2>Tools I build and share.</h2>
+          </div>
+          <a
+            href="https://github.com/Rudra-G-23/open-source-contributions"
+            class="text-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View contributions</a
+          >
+        </div>
+        <div class="open-source">
+          <article>
+            <h3>TrajWeave</h3>
+            <p>A local-first learning loop for coding-agent work.</p>
+            <a
+              href="https://pypi.org/project/trajweave/"
+              class="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View on PyPI</a
+            >
+          </article>
+          <article>
+            <h3>show-file-tree</h3>
+            <p>
+              A CLI for styled directory trees, with metadata and flexible
+              display options.
+            </p>
+            <a
+              href="https://github.com/Rudra-G-23/show-file-tree"
+              class="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View code</a
+            >
+          </article>
+          <article>
+            <h3>find-my-joint</h3>
+            <p>
+              A Python utility to discover potential join keys across pandas
+              DataFrames.
+            </p>
+            <a
+              href="https://github.com/Rudra-G-23/Find-My-Joint"
+              class="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View code</a
+            >
+          </article>
+        </div>
+      </section>
+      <section id="contact" class="section contact">
+        <p class="eyebrow">Contact</p>
+        <h2>Let’s build something useful.</h2>
+        <p>
+          Hiring for AI, machine learning, or data engineering?<br />I’d be glad
+          to talk about your team.
         </p>
+        <a href="mailto:rudraprasadbhuyan999@gmail.com" class="email-link"
+          >rudraprasadbhuyan999@gmail.com</a
+        >
+        <div class="actions">
+          <a
+            href="resume/Rudra_Prasad_Bhuyan_AI_Engineer.pdf"
+            download
+            class="button primary"
+            >Download resume</a
+          ><a
+            href="https://www.linkedin.com/in/rudraprasadbhuyan/"
+            class="button secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Connect on LinkedIn</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="container footer">
+      <span>© <span id="year"></span> Rudra Prasad Bhuyan</span
+      ><a href="#main">Back to top</a>
     </footer>
-
-    <!-- ═══════════════════════════════════════════════
-         CHATBOT
-    ════════════════════════════════════════════════ -->
-    <div id="chatbot-container" class="fixed bottom-6 right-6 z-[100] font-sans">
-
-        <!-- Attraction Bubble -->
-        <div id="chatbot-bubble"
-            class="absolute bottom-20 right-0 mb-2 w-56 bg-white border border-zinc-200 shadow-xl rounded-2xl p-3 text-sm text-zinc-700 origin-bottom-right transition-all duration-300 chatbot-bubble-bounce">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center text-xl shrink-0">👋
-                </div>
-                <p class="font-medium">Hi, I am Rudra Assistants!</p>
-            </div>
-            <div
-                class="absolute -bottom-2 right-6 w-4 h-4 bg-white border-b border-r border-zinc-200 transform rotate-45">
-            </div>
-            <button onclick="closeChatBubble()" class="absolute top-2 right-2 text-zinc-400 hover:text-zinc-600" aria-label="Dismiss"><i
-                    class="fa-solid fa-xmark"></i></button>
+    <aside class="chat-widget" aria-label="Portfolio assistant">
+      <button
+        id="chatbot-toggle"
+        aria-expanded="false"
+        aria-controls="chatbot-panel"
+      >
+        Ask about my work
+      </button>
+      <section id="chatbot-panel" hidden aria-labelledby="chat-title">
+        <div class="chat-header">
+          <div>
+            <h2 id="chat-title">Portfolio assistant</h2>
+            <p>Ask about my experience and projects.</p>
+          </div>
+          <button id="chat-close" aria-label="Close assistant">Close</button>
         </div>
-
-        <!-- Floating Button -->
-        <button id="chatbot-toggle" onclick="toggleChat()" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chatbot-modal"
-            class="w-16 h-16 bg-[#5e17eb] text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition-transform relative">
-            <img src="assets/artificial-intelligence.png" alt="AI" class="w-9 h-9 object-contain brightness-0 invert">
-        </button>
-
-        <!-- Chat Modal -->
-        <div id="chatbot-modal"
-            class="hidden absolute bottom-24 right-0 w-[85vw] sm:w-[400px] h-[600px] max-h-[80vh] bg-white rounded-2xl shadow-2xl flex-col overflow-hidden border border-zinc-100 transition-all duration-300 origin-bottom-right z-[110]">
-
-            <!-- Header -->
-            <div class="bg-[#5e17eb] text-white p-4 flex items-center justify-between shadow-md z-10">
-                <div class="flex items-center gap-3">
-                    <div
-                        class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm text-xl">
-                        👨‍💻
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-lg leading-tight">Rudra Assistant</h3>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4 text-xl">
-                    <button onclick="toggleChat()" class="hover:text-white/80 transition-colors ml-2">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-            </div>
-
-
-            <!-- Chat Area -->
-            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 bg-zinc-50 space-y-4 scroll-smooth">
-                <!-- Default Welcome Message -->
-                <div class="flex items-end gap-2">
-                    <div
-                        class="w-8 h-8 rounded-full bg-white border border-zinc-200 flex items-center justify-center shrink-0 p-1 shadow-sm">
-                        <img src="assets/artificial-intelligence.png" alt="AI" class="w-full h-full object-contain">
-                    </div>
-                    <div
-                        class="bg-white border border-zinc-200 text-zinc-800 rounded-2xl rounded-bl-sm px-4 py-3 max-w-[85%] text-sm shadow-sm prose prose-sm prose-p:my-1 prose-a:text-[#5e17eb]">
-                        <p>Hello! I'm <strong>Rudra Assistant</strong>. How can I help you learn more about Rudra Prasad
-                            Bhuyan today?</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Suggestions / FAQ Keyboard -->
-            <div class="bg-white border-t border-zinc-100 p-3 flex flex-wrap gap-2" id="chat-suggestions">
-                <button onclick="sendSuggestion('why i hire rudra')"
-                    class="inline-block bg-zinc-100 text-zinc-700 text-xs font-medium px-3.5 py-2 rounded-full hover:bg-zinc-200 transition-colors shrink-0 border border-zinc-200">why
-                    i hire rudra</button>
-                <button onclick="sendSuggestion('What do you do')"
-                    class="inline-block bg-zinc-100 text-zinc-700 text-xs font-medium px-3.5 py-2 rounded-full hover:bg-zinc-200 transition-colors shrink-0 border border-zinc-200">What
-                    do you do</button>
-                <button onclick="sendSuggestion('Tell me about your projects')"
-                    class="inline-block bg-zinc-100 text-zinc-700 text-xs font-medium px-3.5 py-2 rounded-full hover:bg-zinc-200 transition-colors shrink-0 border border-zinc-200">How
-                    can I contact you?</button>
-                <button onclick="sendSuggestion('What technical skills do you have?')"
-                    class="inline-block bg-zinc-100 text-zinc-700 text-xs font-medium px-3.5 py-2 rounded-full hover:bg-zinc-200 transition-colors shrink-0 border border-zinc-200">What
-                    technical skills do you have?</button>
-                <button onclick="sendSuggestion('What makes you unique')"
-                    class="inline-block bg-zinc-100 text-zinc-700 text-xs font-medium px-3.5 py-2 rounded-full hover:bg-zinc-200 transition-colors shrink-0 border border-zinc-200">What
-                    makes you unique</button>
-                <button onclick="sendSuggestion('What are your strengths?')"
-                    class="inline-block bg-zinc-100 text-zinc-700 text-xs font-medium px-3.5 py-2 rounded-full hover:bg-zinc-200 transition-colors shrink-0 border border-zinc-200">What
-                    are your strengths?</button>
-            </div>
-
-            <!-- Startup Notice -->
-            <div id="chatbot-startup-notice"
-                class="hidden text-center text-xs text-zinc-600 bg-yellow-50 border-t border-yellow-200 px-3 py-2">
-                <i class="fa-solid fa-clock text-yellow-500 mr-1"></i> Responses may take a little longer than usual
-                &dash; the backend needs a moment to start up.
-            </div>
-
-            <!-- Input Area -->
-            <div class="p-3 bg-white border-t border-zinc-100">
-                <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex items-center gap-2">
-                    <input type="text" id="chat-input" placeholder="Type a message..."
-                        class="flex-1 bg-zinc-100 text-sm rounded-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#5e17eb]/50 transition-all"
-                        required>
-                    <button type="submit"
-                        class="w-11 h-11 rounded-full bg-[#5e17eb] text-white flex items-center justify-center hover:bg-blue-700 transition-colors shadow-md shrink-0">
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                </form>
-            </div>
-
+        <div id="chat-messages" role="log" aria-live="polite">
+          <p class="message bot">
+            Hi, I’m Rudra’s AI assistant. What would you like to know about his
+            work?
+          </p>
         </div>
-    </div>
-
-    <!-- ═══════════════════════════════════════════════
-         SCRIPTS
-    ════════════════════════════════════════════════ -->
-    <script src="assets/js/main.js"></script>
-
-
-</body>
-
+        <div class="chat-suggestions">
+          <button data-question="Tell me about Rudra's experience">
+            Experience</button
+          ><button data-question="Tell me about Rudra's projects">
+            Projects
+          </button>
+        </div>
+        <form id="chat-form">
+          <label class="sr-only" for="chat-input">Your question</label
+          ><input
+            id="chat-input"
+            placeholder="Ask a question…"
+            required
+            maxlength="2000"
+          /><button type="submit">Send</button>
+        </form>
+        <p class="chat-note">
+          AI answers may be imperfect. The first reply can take a moment.
+        </p>
+      </section>
+    </aside>
+  </body>
 </html>
